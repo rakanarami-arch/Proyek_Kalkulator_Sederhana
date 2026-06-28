@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Web Go</title>
+    <style>
+        body { font-family: serif; padding: 20px; background-color: #fdf2f4; }
+        .form-group { margin-bottom: 15px; }
+        input, select, button { padding: 5px; font-size: 16px; font-family: serif; }
+        .hasil { margin-top: 20px; font-size: 20px; font-weight: bold; color: #ff69b4; }
+    </style>
+</head>
+<body>
+
+    <form action="/hitung" method="POST">
+        <div class="form-group">
+            <label>Input angka pertama: </label>
+            <input type="number" name="angka1" step="any" required>
+        </div>
+
+        <div class="form-group">
+            <label>Pilih Operasi: </label>
+            <select name="operasi">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">x</option>
+                <option value="/">/</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Input angka kedua: </label>
+            <input type="number" name="angka2" step="any" required>
+        </div>
+
+        <button type="submit">Lihat hasil</button>
+    </form>
+
+    {{if .}}
+        <div class="hasil">
+            Hasil: {{.}}
+        </div>
+    {{end}}
+
+</body>
+</html>
